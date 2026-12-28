@@ -1,0 +1,85 @@
+"format_version"		"1"
+"items"
+{
+	"9001"
+	{
+		"inventory"		"1"
+		"def_index"		"7"
+		"level"		"1"
+		"quality"		"4"
+		"flags"		"0"
+		"origin"		"24"
+		"in_use"		"0"
+		"rarity"		"4"
+		"attributes"
+		{
+			"6"		"921"
+			"7"		"32"
+			"8"		"0.065"
+		}
+		"equipped_state"
+		{
+			"2"		"15"
+		}
+	}
+	"9002"
+	{
+		"inventory"		"2"
+		"def_index"		"60"
+		"level"		"1"
+		"quality"		"3"
+		"flags"		"0"
+		"origin"		"24"
+		"in_use"		"0"
+		"rarity"		"6"
+		"attributes"
+		{
+			"6"		"984"
+			"7"		"0"
+			"8"		"0.100"
+		}
+		"equipped_state"
+		{
+			"3"		"15"
+		}
+	}
+	"9003"
+	{
+		"inventory"		"3"
+		"def_index"		"9"
+		"level"		"1"
+		"quality"		"3"
+		"flags"		"0"
+		"origin"		"24"
+		"in_use"		"0"
+		"rarity"		"6"
+		"attributes"
+		{
+			"6"		"344"
+			"7"		"0"
+			"8"		"0.200"
+		}
+	}
+	"9004"
+	{
+		"inventory"		"4"
+		"def_index"		"507"
+		"level"		"1"
+		"quality"		"3"
+		"flags"		"0"
+		"origin"		"24"
+		"in_use"		"0"
+		"rarity"		"6"
+		"attributes"
+		{
+			"6"		"561"
+			"7"		"0"
+			"8"		"0.000"
+		}
+		"equipped_state"
+		{
+			"2"		"0"
+			"3"		"0"
+		}
+	}
+}

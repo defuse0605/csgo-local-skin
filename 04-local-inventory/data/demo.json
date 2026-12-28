@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "items": [
+    {"uid":"9001","model_id":7,"paint_id":921,"nickname":"","wear":0.065,"seed":32,"rarity":4,"equipped":[]},
+    {"uid":"9002","model_id":60,"paint_id":984,"nickname":"","wear":0.1,"seed":0,"rarity":6,"equipped":[]},
+    {"uid":"9003","model_id":9,"paint_id":344,"nickname":"","wear":0.2,"seed":0,"rarity":6,"equipped":[]},
+    {"uid":"9004","model_id":507,"paint_id":561,"nickname":"","wear":0.0,"seed":0,"rarity":6,"equipped":[]}
+  ]
+}

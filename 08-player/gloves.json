@@ -1,0 +1,357 @@
+{
+ "types": {
+  "4725": {
+   "model": "models/weapons/v_models/arms/glove_bloodhound/v_glove_bloodhound_brokenfang",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_brokenfang_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_brokenfang_right.vmt"
+   ]
+  },
+  "5027": {
+   "model": "models/weapons/v_models/arms/glove_bloodhound/v_glove_bloodhound",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_bloodhound_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_bloodhound_right.vmt"
+   ]
+  },
+  "5030": {
+   "model": "models/weapons/v_models/arms/glove_sporty/v_glove_sporty",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_sporty/glove_sporty_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_sporty/glove_sporty_right.vmt"
+   ]
+  },
+  "5031": {
+   "model": "models/weapons/v_models/arms/glove_slick/v_glove_slick",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_slick/glove_slick_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_slick/glove_slick_right.vmt"
+   ]
+  },
+  "5032": {
+   "model": "models/weapons/v_models/arms/glove_handwrap_leathery/v_glove_handwrap_leathery",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_handwrap_leathery/glove_handwrap_leathery_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_handwrap_leathery/glove_handwrap_leathery_right.vmt"
+   ]
+  },
+  "5033": {
+   "model": "models/weapons/v_models/arms/glove_motorcycle/v_glove_motorcycle",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_motorcycle/glove_motorcycle_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_motorcycle/glove_motorcycle_right.vmt"
+   ]
+  },
+  "5034": {
+   "model": "models/weapons/v_models/arms/glove_specialist/v_glove_specialist",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_specialist/glove_specialist_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_specialist/glove_specialist_right.vmt"
+   ]
+  },
+  "5035": {
+   "model": "models/weapons/v_models/arms/glove_bloodhound/v_glove_bloodhound_hydra",
+   "materials": [
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_hydra_left.vmt",
+    "materials/models/weapons/v_models/arms/glove_bloodhound/glove_hydra_right.vmt"
+   ]
+  }
+ },
+ "kits": {
+  "10085": [
+   4725,
+   "materials/models/weapons/customization/paints_gloves/operation10_metalic_green.vmt"
+  ],
+  "10086": [
+   4725,
+   "materials/models/weapons/customization/paints_gloves/operation10_poison_frog_black_yellow.vmt"
+  ],
+  "10087": [
+   4725,
+   "materials/models/weapons/customization/paints_gloves/operation10_floral.vmt"
+  ],
+  "10088": [
+   4725,
+   "materials/models/weapons/customization/paints_gloves/operation10_snakeskin_black.vmt"
+  ],
+  "10006": [
+   5027,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_black_silver.vmt"
+  ],
+  "10007": [
+   5027,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_snakeskin_brass.vmt"
+  ],
+  "10008": [
+   5027,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_metallic.vmt"
+  ],
+  "10039": [
+   5027,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_guerrilla.vmt"
+  ],
+  "10018": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_lightblue.vmt"
+  ],
+  "10019": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_military.vmt"
+  ],
+  "10037": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_purple.vmt"
+  ],
+  "10038": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_green.vmt"
+  ],
+  "10045": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_poison_frog_blue_white.vmt"
+  ],
+  "10046": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_poison_frog_red_green.vmt"
+  ],
+  "10047": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_black_webbing_yellow.vmt"
+  ],
+  "10048": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_blue_pink.vmt"
+  ],
+  "10073": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_slingshot.vmt"
+  ],
+  "10074": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_hunter.vmt"
+  ],
+  "10075": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_houndstooth_red.vmt"
+  ],
+  "10076": [
+   5030,
+   "materials/models/weapons/customization/paints_gloves/sporty_jaguar.vmt"
+  ],
+  "10013": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_black.vmt"
+  ],
+  "10015": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_military.vmt"
+  ],
+  "10016": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_red.vmt"
+  ],
+  "10040": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_snakeskin_yellow.vmt"
+  ],
+  "10041": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_snakeskin_white.vmt"
+  ],
+  "10042": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_plaid_purple.vmt"
+  ],
+  "10043": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_stitched_black_orange.vmt"
+  ],
+  "10044": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_stitched_green_grey.vmt"
+  ],
+  "10069": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_rezan.vmt"
+  ],
+  "10070": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_jaguar_white.vmt"
+  ],
+  "10071": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_jaguar_yellow.vmt"
+  ],
+  "10072": [
+   5031,
+   "materials/models/weapons/customization/paints_gloves/slick_stitched_black_white.vmt"
+  ],
+  "10009": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_brown_beige.vmt"
+  ],
+  "10010": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_grey_camo_blob.vmt"
+  ],
+  "10021": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_red_slaughter.vmt"
+  ],
+  "10036": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_orange_camo.vmt"
+  ],
+  "10053": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_blue_skulls.vmt"
+  ],
+  "10054": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_geometric_blue.vmt"
+  ],
+  "10055": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_ducttape.vmt"
+  ],
+  "10056": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_green_camo.vmt"
+  ],
+  "10081": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_fabric_houndstooth_orange.vmt"
+  ],
+  "10082": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_fabric_giraffe.vmt"
+  ],
+  "10083": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_snakeskin_orange.vmt"
+  ],
+  "10084": [
+   5032,
+   "materials/models/weapons/customization/paints_gloves/handwrap_leathery_caution.vmt"
+  ],
+  "10024": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_basic_black.vmt"
+  ],
+  "10026": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_mint_triangle.vmt"
+  ],
+  "10027": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_mono_boom.vmt"
+  ],
+  "10028": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_triangle_blue.vmt"
+  ],
+  "10049": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_choco_boom.vmt"
+  ],
+  "10050": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_basic_green_orange.vmt"
+  ],
+  "10051": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_yellow_camo.vmt"
+  ],
+  "10052": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_trigrid_blue.vmt"
+  ],
+  "10077": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_checker_flag_blue_green.vmt"
+  ],
+  "10078": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_smoke.vmt"
+  ],
+  "10079": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_carbonfiber_red.vmt"
+  ],
+  "10080": [
+   5033,
+   "materials/models/weapons/customization/paints_gloves/motorcycle_commando_ksk.vmt"
+  ],
+  "10030": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_ddpat_dense_green_brown.vmt"
+  ],
+  "10033": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_kimono_diamonds_black_red.vmt"
+  ],
+  "10034": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_webs_green.vmt"
+  ],
+  "10035": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_white_orange_grey.vmt"
+  ],
+  "10061": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_webs_red.vmt"
+  ],
+  "10062": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_forest_brown.vmt"
+  ],
+  "10063": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_fade.vmt"
+  ],
+  "10064": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_winterhex.vmt"
+  ],
+  "10065": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_marble_fade.vmt"
+  ],
+  "10066": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_ricksaw_camo.vmt"
+  ],
+  "10067": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_tiger_orange.vmt"
+  ],
+  "10068": [
+   5034,
+   "materials/models/weapons/customization/paints_gloves/specialist_fbi.vmt"
+  ],
+  "10057": [
+   5035,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_hydra_black_green.vmt"
+  ],
+  "10058": [
+   5035,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_hydra_green_leather_mesh_brass.vmt"
+  ],
+  "10059": [
+   5035,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_hydra_snakeskin_brass.vmt"
+  ],
+  "10060": [
+   5035,
+   "materials/models/weapons/customization/paints_gloves/bloodhound_hydra_case_hardened.vmt"
+  ]
+ },
+ "defaults": [
+  "models/weapons/v_models/arms/glove_fingerless/v_glove_fingerless",
+  "models/weapons/v_models/arms/glove_fullfinger/v_glove_fullfinger",
+  "models/weapons/v_models/arms/glove_hardknuckle/v_glove_hardknuckle",
+  "models/weapons/v_models/arms/glove_hardknuckle/v_glove_hardknuckle_black",
+  "models/weapons/v_models/arms/glove_hardknuckle/v_glove_hardknuckle_blue"
+ ]
+}

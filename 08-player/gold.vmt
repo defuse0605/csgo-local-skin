@@ -1,0 +1,15 @@
+"VertexLitGeneric"
+{
+    "$basetexture" "models/weapons/customization/paints/gunsmith/ak47_gold_arabesque"
+    "$bumpmap" "models/weapons/customization/paints/gunsmith/ak47_gold_arabesque_normal"
+    "$color2" "[1.65 1.55 1.25]"
+    "$phong" "1"
+    "$phongexponent" "135"
+    "$phongboost" "6"
+    "$phongtint" "[1.0 0.79 0.37]"
+    "$phongfresnelranges" "[0.45 0.68 1]"
+    "$envmap" "env_cubemap"
+    "$envmaptint" "[0.31 0.195 0.055]"
+    "$envmapfresnel" "1"
+    "$phongdisablehalflambert" "1"
+}
