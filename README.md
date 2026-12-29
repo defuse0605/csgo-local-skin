@@ -5,10 +5,16 @@
 仓库：<https://github.com/defuse0605/csgo-local-skin>  
 发布页：<https://github.com/defuse0605/csgo-local-skin/releases>
 
-当前版本：**v1.0.0**（2026-12）  
+当前版本：**v1.0.1**（2026-12，待维护者审阅后发布）  
 平台：Windows 10/11 x64  
 目标游戏：独立版 CS:GO（Steam AppID **4465480**，非 CS2）  
 界面语言：简体中文
+
+> **警告 / WARNING**
+>
+> **仅限本机人机对局。把改过的游戏文件带进联机、社区服务器或 VAC 保护的对局，可能导致账号被封禁或触发 VAC。崩溃或断电后，先完整退出游戏，再运行恢复；若恢复失败，请在 Steam 中对 CS:GO 使用“验证游戏文件完整性”。本工具不保证账号安全。**
+>
+> **Local bot matches only. Taking modified game files into online play, community servers, or VAC-secured matches may get the account banned or trigger VAC. After a crash or power loss, fully quit the game first, then run restore. If restore fails, use Steam’s “Verify integrity of game files” for CS:GO. Account safety is not guaranteed.**
 
 > 这是一个本地单机工具，不是在线皮肤修改器。它不会修改 Steam 真实库存，不连接任何服务器，也不包含人机增强插件。
 > 仅限本机人机对局；请勿在联机或社区服务器中使用。使用前请阅读[安全与限制](#安全与限制)。
@@ -42,7 +48,7 @@
 
 ### 发布包（推荐）
 
-1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases) 下载 `CSGO-Local-Skin-v1.0.0.zip`。
+1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases) 下载已发布的 ZIP。在维护者发布 v1.0.1 之前，公开 Release 仍是 `CSGO-Local-Skin-v1.0.0.zip`。
 2. 解压到本机可写目录；**不要在 ZIP 内直接启动**。
 3. 登录 Steam，完整退出 CS:GO。
 4. 双击 **`启动换肤.cmd`**。首次使用可先双击 `自检.cmd`。
@@ -68,6 +74,8 @@ py -3.12 -m pip install -r requirements.txt
 
 首次运行会用 `04-local-inventory/samples/final.vdf` 创建本地示例库存（4 件内置成品贴图饰品：AK-47 黄金藤蔓、M4A1-S 印花集、AWP 巨龙传说、爪子刀 传说）。示例库存可以随意修改；删除 `04-local-inventory/local` 后重新运行可重置。
 
+`package.json` **不是 npm 配置文件**。它是启动器使用的完整性清单，记录源码/发布包内程序文件的 SHA-256。请用 `python tools/write_manifest.py` 重新生成，不要手改哈希，也不要把它改名或当成 Node 项目配置。
+
 ## 使用
 
 完整界面说明见 [`08-player/先读我.md`](08-player/先读我.md)。
@@ -78,20 +86,20 @@ py -3.12 -m pip install -r requirements.txt
 2. 点「启动预览」；程序备份并临时替换资源索引；
 3. 进入本地人机对局，正常购买/拾取武器查看外观；
 4. 退出游戏到桌面，等待启动状态窗口完成校验还原；
-5. 异常中断时，完全退出游戏后运行 `恢复原版.cmd`（或 `08-player/restore.cmd`）。
+5. 异常中断、崩溃或断电时：先**完整退出游戏**，再运行 `恢复原版.cmd`（或 `08-player/restore.cmd`）。若恢复失败，打开 Steam → CS:GO → 属性 → 已安装文件 → **验证游戏文件完整性**。
 
 注意：
 
 - 默认 1400×1050 全屏；显示器不支持时自动改用 1280×720 窗口。
 - 手套、USP-S、M4A1-S 开关每次打开默认关闭，按需勾选。
-- 不要同时运行两份预览工具。
+- 不要同时运行两份预览工具。预览准备、预览运行和恢复共用一把进程锁；第二份工具会提示占用，进程退出后锁会自动释放。
 
 ## 安全与限制
 
 ### 本地使用边界
 
 - 启动游戏时传入 `-insecure`、`-ip 127.0.0.1`、`-port 27065`、`+sv_lan 1`，只适合本地人机。
-- **不要加入任何在线/社区服务器。** `-insecure` 不是账号安全保证；修改游戏文件、使用本地资源替换存在账号风险，请自行判断。
+- **不要加入任何在线/社区服务器。** 把改过的文件带进联机可能被封禁或触发 VAC。`-insecure` 不是账号安全保证；修改游戏文件、使用本地资源替换存在账号风险，本工具不保证账号安全。
 - 只在游戏客户端和本地目录中临时改动以下内容：`pak01_dir.vpk`、可选 `items_game.txt`、`cfg/gamemode_*_server.cfg`、临时 overlay 文件。退出后按记录校验恢复。
 - 不修改 Steam 库存、不发起网络请求、不安装驱动、不读取账号凭据。
 
@@ -115,9 +123,36 @@ py -3.12 -m pip install -r requirements.txt
 | --- | --- |
 | 提示游戏版本不匹配 / 文件校验失败 | 确认是独立版 CS:GO 4465480、构建匹配；完全退出游戏后重试 |
 | 启动后一直停在等待 Steam | 在 Steam 停止启动；确认游戏已停止后在状态窗口取消等待并恢复 |
-| 异常退出，游戏仍能启动但外观未恢复 | 完全退出游戏，运行 `恢复原版.cmd` |
+| 异常退出，游戏仍能启动但外观未恢复 | 完全退出游戏，运行 `恢复原版.cmd`。若仍失败，用 Steam 验证 CS:GO 游戏文件完整性 |
+| 崩溃或断电 | 先完整退出游戏，再运行恢复；不要在游戏仍开着时恢复 |
+| 提示另一份预览或恢复正在运行 | 关掉另一份工具后重试。残留的 `preview.lock` 不会在进程已退出后永久卡住 |
 | 自检失败 | 看提示路径/权限；确认游戏目录可写、Steam 已登录；保留 `08-player/active-session.json` 与 `.backup` 文件 |
 | 界面/功能异常 | 删除 `04-local-inventory/local` 会重置本地库存和设置；先备份需要的 JSON |
+| 源码 clone 后完整性失败 | 确认使用 Git 并保留 `.gitattributes`；不要用会改写换行的方式重新保存 `.cmd` 或其他文本 |
+
+## 卸载与重置
+
+本工具不安装系统服务、驱动或 Steam 组件。卸载或重置时：
+
+1. 完整退出 CS:GO 和本工具。
+2. 运行 `恢复原版.cmd`，确认游戏能按原版启动。若恢复失败，用 Steam 验证游戏文件完整性。
+3. 如需清空本地模拟库存和双阵营方案，先自行复制备份，再删除：
+   - `04-local-inventory/local/`
+   - `08-player/shared-looks.json`
+   - `08-player/local-records/`
+4. 删除整个程序文件夹即可移除工具本身。
+5. **备份不会自动删除。** 本版本不提供静默清理。若以后增加保留策略，必须是显式、可选，并且先完成备份。
+
+## 从源码打包发布包
+
+需要已准备好的便携 `runtime` 目录（内含 `python.exe` 与 `pythonw.exe`），该目录不提交到 Git。
+
+```bat
+py -3.12 tools/write_manifest.py
+py -3.12 tools/build_release.py --runtime "D:\path\to\runtime" --version 1.0.1
+```
+
+打包脚本只收录 Git 跟踪的源码文件（或明确白名单），并排除 `*.backup`、`*.log`、`*.stage`、`*.tmp`、本地状态和临时文件。不要把本机运行后留下的库存、会话或备份打进 ZIP。
 
 ## 仓库结构
 
@@ -129,7 +164,7 @@ py -3.12 -m pip install -r requirements.txt
 ├─ 08-player/                # 换肤预览主程序、资源映射、恢复逻辑
 ├─ 04-local-inventory/       # 本地库存数据与编辑器
 ├─ runtime/                  # 发布包内置 Python 运行时（不提交到 Git）
-├─ package.json              # 发布包文件哈希清单（由工具生成）
+├─ package.json              # 完整性哈希清单（不是 npm 配置；由 tools/write_manifest.py 生成）
 ├─ README.md / LICENSE / THIRD_PARTY_NOTICES.md
 └─ 使用说明.txt
 ```
@@ -151,4 +186,4 @@ py -3.12 -m pip install -r requirements.txt
 
 ## English summary
 
-CSGO-Local-Skin is a Windows-only, offline, first-person cosmetic preview tool for stand-alone **CS:GO (AppID 4465480)**, not CS2. It exposes **530 gun/knife finishes that use complete in-game textures** and **72 approximated glove kits**, plus a local simulated inventory and safe backup/restore. It does not use SourceMod, does not modify Steam inventory, and must not be used on online servers. Generated/approximated gun and knife finishes and native paint-kit rendering are intentionally not included. Code is MIT-licensed; CS:GO data and Valve assets remain Valve's property. See [README.md](README.md) and [`08-player/先读我.md`](08-player/先读我.md).
+CSGO-Local-Skin is a Windows-only, offline, first-person cosmetic preview tool for stand-alone **CS:GO (AppID 4465480)**, not CS2. It exposes **530 gun/knife finishes that use complete in-game textures** and **72 approximated glove kits**, plus a local simulated inventory and safe backup/restore. It does not use SourceMod, does not modify Steam inventory, and must not be used on online servers. **Local bot matches only. Taking modified files online may get the account banned or trigger VAC. After a crash, restore before launching from Steam. Account safety is not guaranteed.** Generated/approximated gun and knife finishes and native paint-kit rendering are intentionally not included. Code is MIT-licensed; CS:GO data and Valve assets remain Valve's property. `package.json` is an integrity manifest, not an npm config. See [README.md](README.md) and [`08-player/先读我.md`](08-player/先读我.md).

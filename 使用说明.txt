@@ -1,5 +1,13 @@
 CSGO 本地换肤
 
+警告
+仅限本机人机对局。把改过的游戏文件带进联机可能被封禁或触发 VAC。
+崩溃或断电后，先完整退出游戏，再运行「恢复原版.cmd」；若恢复失败，请在 Steam 验证 CS:GO 游戏文件完整性。
+本工具不保证账号安全。
+WARNING: Local bot matches only. Taking modified files online may get you banned or trigger VAC.
+After a crash, fully quit the game, then restore. If restore fails, verify CS:GO game files in Steam.
+Account safety is not guaranteed.
+
 使用前
 把整个文件夹解压或复制到本机可写目录，不要在 ZIP 里直接启动。
 需要 Windows 10/11 x64、已登录的 Steam，以及已安装的独立版 CS:GO（应用 4465480）。
@@ -22,8 +30,15 @@ CSGO 本地换肤
 
 异常时
 若在 Steam 里停止启动，确认游戏已停止后，在状态窗口点击取消等待。
-若意外断电或预览工具被强制关闭，先退出游戏，再用原来那份程序目录中的「恢复原版.cmd」恢复。
+若意外断电或预览工具被强制关闭，先完整退出游戏，再用原来那份程序目录中的「恢复原版.cmd」恢复。
+若恢复失败，请在 Steam 中对 CS:GO 使用“验证游戏文件完整性”。
 同一台电脑不要同时使用多份换肤工具。自检不通过时请保留备份，核对安装位置、游戏版本和写入权限。
+备份不会自动删除。
+
+卸载 / 重置
+1. 完整退出游戏和本工具，运行「恢复原版.cmd」。
+2. 如需清空本地库存，先自行备份，再删除 04-local-inventory\local 与 08-player\shared-looks.json。
+3. 删除整个程序文件夹即可卸载。本工具不安装系统服务。
 
 迁移装备
 双阵营方案在 08-player\shared-looks.json。单阵营本地库和备份在 04-local-inventory\local。
