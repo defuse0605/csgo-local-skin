@@ -5,6 +5,8 @@ HOME=Path(__file__).resolve().parent
 ROOT=HOME.parent
 APP=ROOT/'04-local-inventory'
 from locations import locate
+from atomic_io import write_bytes
+from shared_looks import save_locked
 STEAM,BASE=locate()
 CS=BASE/'csgo'
 INDEX_SHA='a9ffaa07380d70e1b4362007cf50351c25844905e200c0e6c20c7d10cfe1364a'
@@ -22,10 +24,9 @@ def read(p):
     check(regular(p).st_size<=limit*1024*1024,'文件过大 '+p.name)
     return p.read_bytes()
 def create(p,raw):
-    with p.open('xb') as f:
-        f.write(raw)
-        f.flush()
-        os.fsync(f.fileno())
+    # Exclusive create: write a sibling temp, fsync, then replace. Never leave a
+    # half-written destination that later code could treat as valid.
+    write_bytes(p, raw, exclusive=True)
 def require(p,digest):
     check(sha(read(p))==digest,'文件校验不匹配，请保留现场 '+p.name)
 def current():
@@ -65,23 +66,7 @@ def save_override(mid,pid,expected):
     key=models[mid]['category'] if models[mid]['category']!='gun' else str(mid)
     changed=dict(expected)
     changed[key]=[mid,pid]
-    tmp=PROFILE.with_suffix('.stage')
-    buf=json.dumps(changed,sort_keys=True,indent=2).encode()
-    create(tmp,buf)
-    try:
-        check(overrides()==expected,'双阵营设置已变化，请重新选择')
-        if exists(PROFILE):
-            old=read(PROFILE)
-            folder=HOME/'local-records'
-            check(folder.resolve()==folder,'留档目录异常')
-            folder.mkdir(exist_ok=True)
-            copy=folder/('shared-'+sha(old)[:16]+'.json')
-            if not exists(copy):create(copy,old)
-            require(copy,sha(old))
-        require(tmp,sha(buf))
-        os.replace(tmp,PROFILE)
-    finally:
-        if exists(tmp) and read(tmp)==buf:tmp.unlink()
+    save_locked(changed, expected, read_current=overrides)
 
 def shared_items(rows,custom):
     models,pairs=catalogue()

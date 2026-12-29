@@ -9,8 +9,50 @@ from contract import LocalError
 from service import Item
 
 MAX_VDF = 4 * 1024 * 1024
-# Observed in our offline fixtures only. Never guess a numeric slot for a new category.
-SAMPLE_SLOTS = {"melee": "0", "hands": "41", "rifle1": "15", "secondary0": "2"}
+# CS:GO loadout slot numbers written to VDF equipped_state / default_equips.
+# Sources (do not guess a number that is not listed here):
+# 1. Built-in sample 04-local-inventory/samples/final.vdf
+#    - Karambit def_index 507, catalog slot "melee", equipped_state 2/3 -> "0"
+#    - AK-47 def_index 7 and M4A1-S def_index 60, catalog slot "rifle1", -> "15"
+# 2. CS:GO items_game.txt player_loadout_slots (item_sub_position names match
+#    catalog.json "slot"): melee=0, secondary0=2 ... secondary4=6, smg0=8 ...
+#    smg4=12, rifle0=14 ... rifle5=19, heavy0=20 ... heavy4=24.
+#    Public dump used for the weapon rows:
+#    https://gist.github.com/d-Rickyy-b/ce6edfd12788b821839305eaeb5b18ac
+# 3. CS:GO C++ loadout_positions_t in cstrike15_item_constants.h:
+#    LOADOUT_POSITION_MELEE=0, SECONDARY0=2, SMG0=8, RIFLE0=14, HEAVY0=20,
+#    and LOADOUT_POSITION_CLOTHING_HANDS=41 ("ALREADY SHIPPED, idx must == 41").
+#    Catalog gloves use slot "hands", which items_game maps as clothing_hands.
+#    Header:
+#    https://github.com/perilouswithadollarsign/cstrike15_src/blob/f82112a2388b841d72cb62ca48ab1846dfcc11c8/game/shared/cstrike15/cstrike15_item_constants.h
+# items_game player_loadout_slots still labels index 41 as SPACER4; the shipped
+# inventory slot for gloves is the C++ clothing_hands value 41, which this
+# project already used. Unknown catalog slots stay unmapped.
+SAMPLE_SLOTS = {
+    "melee": "0",
+    "secondary0": "2",
+    "secondary1": "3",
+    "secondary2": "4",
+    "secondary3": "5",
+    "secondary4": "6",
+    "smg0": "8",
+    "smg1": "9",
+    "smg2": "10",
+    "smg3": "11",
+    "smg4": "12",
+    "rifle0": "14",
+    "rifle1": "15",
+    "rifle2": "16",
+    "rifle3": "17",
+    "rifle4": "18",
+    "rifle5": "19",
+    "heavy0": "20",
+    "heavy1": "21",
+    "heavy2": "22",
+    "heavy3": "23",
+    "heavy4": "24",
+    "hands": "41",
+}
 SIDES = {"2": "T", "3": "CT"}
 SIDE_IDS = {value: key for key, value in SIDES.items()}
 
@@ -221,7 +263,11 @@ def write(source, items, session):
             for team in item.equipped:
                 slot = source.slots.get(model["slot"])
                 if slot is None:
-                    fail(f"#{uid} 的装备栏位缺少样本，无法无损导出。可先卸下该物品。")
+                    fail(
+                        f"#{uid} 的装备栏位缺少样本，无法无损导出。"
+                        f"未知栏位「{model['slot']}」没有带来源的编号映射，未写入猜测值。"
+                        "可先卸下该物品，或导入一份已包含该栏位装备记录的 VDF。"
+                    )
                 side = SIDE_IDS[team]
                 if (side,slot) in source.defaults:
                     fail(f"#{uid} 与默认装备冲突。请先卸下该物品。")

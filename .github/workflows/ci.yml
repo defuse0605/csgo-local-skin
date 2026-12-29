@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        autocrlf: ["true", "false"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Re-checkout with the requested autocrlf
+        shell: bash
+        run: |
+          git config --local core.autocrlf ${{ matrix.autocrlf }}
+          git checkout-index -f -a
+      - name: Integrity manifest
+        env:
+          PYTHONUTF8: "1"
+          PYTHONIOENCODING: utf-8
+        run: python -X utf8 start.py integrity
+      - name: Unit tests
+        env:
+          PYTHONUTF8: "1"
+          PYTHONIOENCODING: utf-8
+        run: python -X utf8 -m unittest discover -s tests -v

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the portable release ZIP from this repository and a supplied runtime.
+"""Build the portable release ZIP from git-tracked source files and a supplied runtime.
 
 Usage:
     python tools/build_release.py --runtime "D:\\path\\to\\CSGO-Portable\\runtime"
@@ -7,47 +7,91 @@ Usage:
 The runtime directory is the bundled Python/numpy/Pillow/Tk tree used by the
 existing portable build. It is not part of the source repository.
 """
+from __future__ import annotations
+
 import argparse
 import hashlib
 import json
 import shutil
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_ROOTS = ("08-player", "04-local-inventory")
-SKIP_DIRS = {".git", ".github", "dist", "build", "runtime", "__pycache__", "local", "local-records"}
-SKIP_NAMES = {".DS_Store", "Thumbs.db", "release.json", "shared-looks.json", "active-session.json", "inventory.lock"}
+sys.path.insert(0, str(ROOT / "tools"))
+from write_manifest import SKIP_DIRS, SKIP_NAMES, SKIP_SUFFIXES, app_manifest, git_tracked
+
+# Fallback when the tree is not a git checkout. Keep this list explicit.
+ALLOWLIST = (
+    ".gitattributes",
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "package.json",
+    "requirements.txt",
+    "start.py",
+    "使用说明.txt",
+    "启动换肤.cmd",
+    "恢复原版.cmd",
+    "自检.cmd",
+    "tools/build_release.py",
+    "tools/write_manifest.py",
+)
 
 
-def app_manifest(root: Path) -> dict[str, str]:
-    files = [root / "start.py"]
-    for base in APP_ROOTS:
-        for p in sorted((root / base).rglob("*")):
-            if not p.is_file():
+def _excluded(path: Path, root: Path) -> bool:
+    rel = path.relative_to(root)
+    if any(part in SKIP_DIRS or part in {".git", "dist", "build"} for part in rel.parts):
+        return True
+    if path.name in SKIP_NAMES or path.suffix.lower() in SKIP_SUFFIXES:
+        return True
+    if path.name.endswith(".backup") or path.suffix.lower() in {".backup", ".log"}:
+        return True
+    return False
+
+
+def release_files(root: Path) -> list[Path]:
+    tracked = git_tracked(root)
+    files: list[Path] = []
+    if tracked is not None:
+        for path in tracked:
+            if path.is_file() and not _excluded(path, root):
+                files.append(path)
+    else:
+        for name in ALLOWLIST:
+            path = root / name
+            if path.is_file() and not _excluded(path, root):
+                files.append(path)
+        for base in ("08-player", "04-local-inventory"):
+            folder = root / base
+            if not folder.is_dir():
                 continue
-            rel = p.relative_to(root)
-            if any(part in SKIP_DIRS for part in rel.parts):
-                continue
-            if p.name in SKIP_NAMES or p.suffix in (".pyc", ".pyo"):
-                continue
-            files.append(p)
-    return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(files)}
+            for path in sorted(folder.rglob("*")):
+                if path.is_file() and not _excluded(path, root):
+                    files.append(path)
+    unique = []
+    seen = set()
+    for path in files:
+        key = path.resolve()
+        if key not in seen:
+            seen.add(key)
+            unique.append(path)
+    return sorted(unique, key=lambda p: p.relative_to(root).as_posix())
 
 
-def copy_tree(src: Path, dst: Path, *, skip_runtime: bool = False) -> None:
-    def ignore(directory: str, names: list[str]) -> set[str]:
-        if Path(directory) == ROOT and skip_runtime:
-            return set(SKIP_DIRS) | SKIP_NAMES
-        return set(SKIP_DIRS) | SKIP_NAMES
-    shutil.copytree(src, dst, ignore=ignore, dirs_exist_ok=True)
+def copy_release_tree(root: Path, stage: Path) -> None:
+    for path in release_files(root):
+        dest = stage / path.relative_to(root)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(path, dest)
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runtime", required=True, type=Path, help="bundled runtime directory (python.exe etc.)")
-    ap.add_argument("--version", default="1.0.0")
+    ap.add_argument("--version", default="1.0.1")
     ap.add_argument("--out", type=Path, default=ROOT / "dist")
     args = ap.parse_args()
 
@@ -62,25 +106,22 @@ def main() -> int:
     if stage.exists():
         shutil.rmtree(stage)
     stage.mkdir()
-    copy_tree(ROOT, stage, skip_runtime=True)
+    copy_release_tree(ROOT, stage)
     shutil.copytree(runtime, stage / "runtime")
     # The manifest must be generated after the clean tree is in place.
     (stage / "package.json").write_text(
         json.dumps(app_manifest(stage), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    # Refresh the repository manifest too so source and release stay in sync.
-    (ROOT / "package.json").write_text(
-        json.dumps(app_manifest(ROOT), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
 
     archive = args.out / f"{name}.zip"
     if archive.exists():
         archive.unlink()
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for p in sorted(stage.rglob("*")):
-            if p.is_file():
-                zf.write(p, f"{name}/{p.relative_to(stage).as_posix()}")
-    print("built", archive, f"{archive.stat().st_size / 1024 / 1024:.1f} MiB")
+        for path in sorted(stage.rglob("*")):
+            if path.is_file():
+                zf.write(path, f"{name}/{path.relative_to(stage).as_posix()}")
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    print("built", archive, f"{archive.stat().st_size / 1024 / 1024:.1f} MiB", digest)
     return 0
 
 
