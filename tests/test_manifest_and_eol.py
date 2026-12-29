@@ -105,6 +105,7 @@ class FreshCloneEolTests(unittest.TestCase):
                     "git",
                     "clone",
                     "--local",
+                    "--no-hardlinks",
                     "--no-checkout",
                     "-c",
                     f"core.autocrlf={autocrlf}",
