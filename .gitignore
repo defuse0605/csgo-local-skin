@@ -8,8 +8,13 @@ runtime/
 08-player/shared-looks.json
 08-player/active-session.json
 08-player/release.json
+08-player/preview.lock
 08-player/*.backup
 08-player/*.stage
+08-player/*.tmp
+08-player/*.lock
+*.tmp
+*.stage
 
 # Python caches
 __pycache__/
