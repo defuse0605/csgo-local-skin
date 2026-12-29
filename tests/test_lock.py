@@ -52,6 +52,14 @@ class LockTests(unittest.TestCase):
         self.session_lock.LOCK = self._orig_lock
         self.session_lock._depth = 0
         self.session_lock._handle = None
+        # Windows may keep a killed child's byte-range lock briefly; retry
+        # cleanup rather than failing the test on a transient sharing error.
+        for _ in range(20):
+            try:
+                self.tmp.cleanup()
+                return
+            except PermissionError:
+                time.sleep(0.1)
         self.tmp.cleanup()
 
     def test_second_process_gets_contention_message(self):
