@@ -5,7 +5,7 @@
 仓库：<https://github.com/defuse0605/csgo-local-skin>  
 发布页：<https://github.com/defuse0605/csgo-local-skin/releases>
 
-当前版本：**v1.0.1**（2026-12，待维护者审阅后发布）  
+当前版本：**v1.0.1**（2026-12）  
 平台：Windows 10/11 x64  
 目标游戏：独立版 CS:GO（Steam AppID **4465480**，非 CS2）  
 界面语言：简体中文
@@ -48,7 +48,7 @@
 
 ### 发布包（推荐）
 
-1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases) 下载已发布的 ZIP。在维护者发布 v1.0.1 之前，公开 Release 仍是 `CSGO-Local-Skin-v1.0.0.zip`。
+1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases/tag/v1.0.1) 下载 `CSGO-Local-Skin-v1.0.1.zip`。
 2. 解压到本机可写目录；**不要在 ZIP 内直接启动**。
 3. 登录 Steam，完整退出 CS:GO。
 4. 双击 **`启动换肤.cmd`**。首次使用可先双击 `自检.cmd`。
@@ -72,9 +72,11 @@ py -3.12 -m pip install -r requirements.txt
 
 源目录没有 `runtime` 时，`启动换肤.cmd` 会自动使用系统 `pythonw`/`python`。`自检.cmd`、`恢复原版.cmd` 同样兼容。
 
+> 如果命令行里的 `python` 指向 Microsoft Store 占位符、而真实 Python 排在 PATH 后面，请把真实 Python 移到前面或直接使用便携发布包。当前回退会跳过不可运行的 `python`/`python3` 并尝试 `py -3`，但不会枚举同一命令的其他 PATH 条目。
+
 首次运行会用 `04-local-inventory/samples/final.vdf` 创建本地示例库存（4 件内置成品贴图饰品：AK-47 黄金藤蔓、M4A1-S 印花集、AWP 巨龙传说、爪子刀 传说）。示例库存可以随意修改；删除 `04-local-inventory/local` 后重新运行可重置。
 
-`package.json` **不是 npm 配置文件**。它是启动器使用的完整性清单，记录源码/发布包内程序文件的 SHA-256。请用 `python tools/write_manifest.py` 重新生成，不要手改哈希，也不要把它改名或当成 Node 项目配置。
+`package.json` **不是 npm 配置文件**。它是启动器使用的完整性清单，记录源码/发布包内程序文件的 SHA-256。请用 `python tools/write_manifest.py` 重新生成，不要手改哈希，也不要把它改名或当成 Node 项目配置。只验证文件完整性、不需要游戏时，可以运行 `python start.py integrity`。
 
 ## 使用
 
@@ -93,6 +95,7 @@ py -3.12 -m pip install -r requirements.txt
 - 默认 1400×1050 全屏；显示器不支持时自动改用 1280×720 窗口。
 - 手套、USP-S、M4A1-S 开关每次打开默认关闭，按需勾选。
 - 不要同时运行两份预览工具。预览准备、预览运行和恢复共用一把进程锁；第二份工具会提示占用，进程退出后锁会自动释放。
+- 双阵营外观的保存在独立配置锁中完成；两个主窗口同时保存时，后保存者会收到“另一个窗口正在保存…”或“双阵营设置已变化”，不会静默覆盖已保存的设置。
 
 ## 安全与限制
 
