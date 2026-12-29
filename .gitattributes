@@ -1,0 +1,5 @@
+# Keep source text on LF so integrity hashes stay stable across clones.
+# Windows command files must stay CRLF; cmd.exe is unreliable with LF-only files.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
