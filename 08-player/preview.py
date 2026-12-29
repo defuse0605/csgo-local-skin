@@ -89,8 +89,7 @@ def restore_items(meta):
 
 def preflight():
     idle()
-    cleanup_sidecars(HOME, ('active-session', 'shared-looks'))
-    cleanup_sidecars(HOME, ('shared-looks',), suffixes=('.stage',))
+    cleanup_sidecars(HOME, ('active-session',))
     p,bak,tmp,overlay,paths=files()
     cleanup_sidecars(p.parent, ('desk7-original.backup', 'desk7-index.stage', 'pak01_dir.vpk'))
     cleanup_sidecars(item_files()[0].parent, ('desk8-items.backup', 'desk8-items.stage', 'items_game.txt'))
@@ -237,7 +236,7 @@ def restore():
 
 def _restore():
     idle()
-    cleanup_sidecars(HOME, ('active-session', 'shared-looks'))
+    cleanup_sidecars(HOME, ('active-session',))
     p,bak,tmp,overlay,paths=files()
     cleanup_sidecars(p.parent, ('desk7-original.backup', 'desk7-index.stage', 'pak01_dir.vpk'))
     cleanup_sidecars(item_files()[0].parent, ('desk8-items.backup', 'desk8-items.stage', 'items_game.txt'))

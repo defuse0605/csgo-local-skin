@@ -34,6 +34,7 @@ SKIP_NAMES = {
     "active-session.json",
     "inventory.lock",
     "preview.lock",
+    "shared-looks.lock",
 }
 SKIP_SUFFIXES = {".pyc", ".pyo", ".backup", ".stage", ".tmp", ".log", ".lock"}
 

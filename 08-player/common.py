@@ -5,7 +5,8 @@ HOME=Path(__file__).resolve().parent
 ROOT=HOME.parent
 APP=ROOT/'04-local-inventory'
 from locations import locate
-from atomic_io import write_bytes, cleanup_sidecars
+from atomic_io import write_bytes
+from shared_looks import save_locked
 STEAM,BASE=locate()
 CS=BASE/'csgo'
 INDEX_SHA='a9ffaa07380d70e1b4362007cf50351c25844905e200c0e6c20c7d10cfe1364a'
@@ -65,19 +66,7 @@ def save_override(mid,pid,expected):
     key=models[mid]['category'] if models[mid]['category']!='gun' else str(mid)
     changed=dict(expected)
     changed[key]=[mid,pid]
-    cleanup_sidecars(HOME, ('shared-looks',), suffixes=('.tmp', '.stage'))
-    buf=json.dumps(changed,sort_keys=True,indent=2).encode()
-    check(overrides()==expected,'双阵营设置已变化，请重新选择')
-    if exists(PROFILE):
-        old=read(PROFILE)
-        folder=HOME/'local-records'
-        check(folder.resolve()==folder,'留档目录异常')
-        folder.mkdir(exist_ok=True)
-        copy=folder/('shared-'+sha(old)[:16]+'.json')
-        if not exists(copy):create(copy,old)
-        require(copy,sha(old))
-    write_bytes(PROFILE, buf, exclusive=False)
-    require(PROFILE, sha(buf))
+    save_locked(changed, expected, read_current=overrides)
 
 def shared_items(rows,custom):
     models,pairs=catalogue()
