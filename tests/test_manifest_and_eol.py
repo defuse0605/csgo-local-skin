@@ -52,8 +52,20 @@ class ManifestAndEolTests(unittest.TestCase):
         for name in PLAYER_CMDS:
             text = (ROOT / "08-player" / name).read_text("utf-8")
             self.assertIn(r"..\runtime\python.exe", text)
-            self.assertIn("where python", text)
-            self.assertLess(text.index("runtime\\python.exe"), text.index("where python"))
+            self.assertIn('python -c "import sys"', text)
+            self.assertIn('python3 -c "import sys"', text)
+            self.assertIn('py -3 -c "import sys"', text)
+            self.assertLess(text.index("runtime\\python.exe"), text.index('python -c "import sys"'))
+            self.assertLess(text.index('python -c "import sys"'), text.index('python3 -c "import sys"'))
+            self.assertLess(text.index('python3 -c "import sys"'), text.index('py -3 -c "import sys"'))
+
+    def test_open_cmd_validates_pythonw_candidates(self):
+        for path in (ROOT / "启动换肤.cmd", ROOT / "08-player" / "launch.cmd"):
+            text = path.read_text("utf-8")
+            self.assertIn(r"runtime\pythonw.exe", text)
+            self.assertIn('pythonw -c "import sys"', text)
+            self.assertIn('pyw -3 -c "import sys"', text)
+            self.assertLess(text.index("runtime\\pythonw.exe"), text.index('pythonw -c "import sys"'))
 
     def test_internal_lf_hashes_still_match(self):
         checks = {
