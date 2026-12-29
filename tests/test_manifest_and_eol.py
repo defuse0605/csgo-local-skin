@@ -21,7 +21,7 @@ PLAYER_CMDS = (
 class ManifestAndEolTests(unittest.TestCase):
     def test_start_integrity_matches_working_tree(self):
         result = subprocess.run(
-            [sys.executable, str(ROOT / "start.py"), "integrity"],
+            [sys.executable, "-X", "utf8", str(ROOT / "start.py"), "integrity"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -119,7 +119,7 @@ class FreshCloneEolTests(unittest.TestCase):
                 stderr=subprocess.DEVNULL,
             )
             result = subprocess.run(
-                [sys.executable, str(dest / "start.py"), "integrity"],
+                [sys.executable, "-X", "utf8", str(dest / "start.py"), "integrity"],
                 cwd=dest,
                 capture_output=True,
                 text=True,

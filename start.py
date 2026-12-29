@@ -6,6 +6,12 @@ APP=ROOT/'08-player'
 sys.path.insert(0,str(APP))
 for key in ('TCL_LIBRARY','TK_LIBRARY','TCLLIBPATH','PYTHONHOME','PYTHONPATH'):
     os.environ.pop(key,None)
+for stream in (sys.stdout, sys.stderr):
+    if hasattr(stream, 'reconfigure'):
+        try:
+            stream.reconfigure(encoding='utf-8', errors='replace')
+        except Exception:
+            pass
 
 def integrity():
     manifest=json.loads((ROOT/'package.json').read_bytes())
