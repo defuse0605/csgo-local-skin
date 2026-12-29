@@ -22,6 +22,28 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from write_manifest import SKIP_DIRS, SKIP_NAMES, SKIP_SUFFIXES, app_manifest, git_tracked
 
+# Required third-party texts under <runtime>/licenses. Keep in sync with
+# THIRD_PARTY_NOTICES.md; a release must not silently omit runtime licenses.
+REQUIRED_LICENSES = (
+    "OpenSSL-Apache-2.0.txt",
+    "OpenSSL-3.5.10-Notice.txt",
+    "zlib-LICENSE.txt",
+    "libffi-LICENSE.txt",
+    "expat-LICENSE.txt",
+    "XZ-Utils-COPYING.txt",
+    "XZ-Utils-0BSD.txt",
+    "SQLite-Public-Domain.txt",
+    "bzip2-LICENSE.txt",
+    "Python-3.12-PSF-LICENSE.txt",
+    "Python-3.12-incorporated-software.txt",
+    "numpy-2.3.5-LICENSE.txt",
+    "Pillow-13.0.0-LICENSE.txt",
+    "Tcl-license.terms",
+    "Tk-license.terms",
+    "Microsoft-VCRuntime.txt",
+    "README.md",
+)
+
 # Fallback when the tree is not a git checkout. Keep this list explicit.
 ALLOWLIST = (
     ".gitattributes",
@@ -98,6 +120,10 @@ def main() -> int:
     runtime = args.runtime.resolve()
     if not (runtime / "python.exe").is_file() or not (runtime / "pythonw.exe").is_file():
         print("runtime must contain python.exe and pythonw.exe:", runtime, file=sys.stderr)
+        return 1
+    missing = [name for name in REQUIRED_LICENSES if not (runtime / "licenses" / name).is_file()]
+    if missing:
+        print("runtime is missing third-party license files under licenses/:", ", ".join(missing), file=sys.stderr)
         return 1
 
     name = f"CSGO-Local-Skin-v{args.version}"

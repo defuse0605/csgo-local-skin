@@ -5,7 +5,7 @@
 仓库：<https://github.com/defuse0605/csgo-local-skin>  
 发布页：<https://github.com/defuse0605/csgo-local-skin/releases>
 
-当前版本：**v1.0.1**（2026-12）  
+当前版本：**v1.0.2**（2026-12）  
 平台：Windows 10/11 x64  
 目标游戏：独立版 CS:GO（Steam AppID **4465480**，非 CS2）  
 界面语言：简体中文
@@ -48,7 +48,7 @@
 
 ### 发布包（推荐）
 
-1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases/tag/v1.0.1) 下载 `CSGO-Local-Skin-v1.0.1.zip`。
+1. 从 [GitHub Releases](https://github.com/defuse0605/csgo-local-skin/releases/tag/v1.0.2) 下载 `CSGO-Local-Skin-v1.0.2.zip`。
 2. 解压到本机可写目录；**不要在 ZIP 内直接启动**。
 3. 登录 Steam，完整退出 CS:GO。
 4. 双击 **`启动换肤.cmd`**。首次使用可先双击 `自检.cmd`。
@@ -178,7 +178,7 @@ py -3.12 tools/build_release.py --runtime "D:\path\to\runtime" --version 1.0.1
 
 - 本项目**原创代码**采用 [MIT License](LICENSE)。
 - `catalog.json`、`paint.json`、`gloves.json` 等是由本机 CS:GO 物品定义/本地化数据整理出的映射数据（不含游戏纹理、模型、音频或可执行文件），不视为 MIT 许可覆盖的原创代码；`CS:GO` 及相关内容归 Valve 所有。
-- 发布包内置 Python、numpy、Pillow、Tcl/Tk；对应许可文本随运行时保留，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+- 发布包内置 Python、numpy、Pillow、Tcl/Tk 及其运行库依赖（OpenSSL、zlib、libffi、expat、XZ、SQLite、bzip2 等）；对应许可文本集中在 `runtime/licenses/`，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 - 本项目与 Valve、Steam、AlliedModders 无关联，也未获得其认可或赞助。
 
 ## 开发与致谢

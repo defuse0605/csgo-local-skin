@@ -16,7 +16,7 @@
   "04-local-inventory/ui/editor_host.py": "4572a38097771c2fae23cc8cadf19a40d3cc560db0eba7606b212b350a8f4123",
   "04-local-inventory/ui/inventory.py": "4b1d50d679342b99a851122b7c5defac0078f8b43f22fb92d3526528cc49775b",
   "04-local-inventory/ui/loadout.py": "f24f3d26066519330098ae0da94e402a8b91c6ae1137e1a1ea215796e894cda6",
-  "04-local-inventory/vdf_bridge.py": "7882dd72cb3167b4effa3e16a1acfaa950f9bf7babe62ed708f4ffc63be00bbe",
+  "04-local-inventory/vdf_bridge.py": "312567f4be5a6f9bbf1bc99d1c6218313831b0ccfa04bdf13355c6a8b8848cb8",
   "08-player/atomic_io.py": "9870616a851aa294f40254362ad072f055e3000aac96b3ae17a3e195e6de42f6",
   "08-player/both.cmd": "23188c12c8dc8b4ae2cd9f0928d6f90c610051f3ce3fc8b662c1d0af562e0ef5",
   "08-player/check.cmd": "b38e66c9d651f2902e6723ab8004fad428c18b4aeb22aa81d4d4061364b9d34c",

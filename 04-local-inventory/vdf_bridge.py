@@ -14,17 +14,14 @@ MAX_VDF = 4 * 1024 * 1024
 # 1. Built-in sample 04-local-inventory/samples/final.vdf
 #    - Karambit def_index 507, catalog slot "melee", equipped_state 2/3 -> "0"
 #    - AK-47 def_index 7 and M4A1-S def_index 60, catalog slot "rifle1", -> "15"
-# 2. CS:GO items_game.txt player_loadout_slots (item_sub_position names match
-#    catalog.json "slot"): melee=0, secondary0=2 ... secondary4=6, smg0=8 ...
-#    smg4=12, rifle0=14 ... rifle5=19, heavy0=20 ... heavy4=24.
-#    Public dump used for the weapon rows:
-#    https://gist.github.com/d-Rickyy-b/ce6edfd12788b821839305eaeb5b18ac
-# 3. CS:GO C++ loadout_positions_t in cstrike15_item_constants.h:
-#    LOADOUT_POSITION_MELEE=0, SECONDARY0=2, SMG0=8, RIFLE0=14, HEAVY0=20,
-#    and LOADOUT_POSITION_CLOTHING_HANDS=41 ("ALREADY SHIPPED, idx must == 41").
-#    Catalog gloves use slot "hands", which items_game maps as clothing_hands.
-#    Header:
-#    https://github.com/perilouswithadollarsign/cstrike15_src/blob/f82112a2388b841d72cb62ca48ab1846dfcc11c8/game/shared/cstrike15/cstrike15_item_constants.h
+# 2. The local game's items_game.txt player_loadout_slots (item_sub_position
+#    names match catalog.json "slot"): melee=0, secondary0=2 ... secondary4=6,
+#    smg0=8 ... smg4=12, rifle0=14 ... rifle5=19, heavy0=20 ... heavy4=24.
+# 3. CS:GO's loadout position constants (as shipped/observed in the game and
+#    consistent with this project's existing fixtures): melee=0, secondary0=2,
+#    smg0=8, rifle0=14, heavy0=20, and clothing_hands=41 for gloves. Catalog
+#    gloves use slot "hands"; index 41 was already used by this project's
+#    sample fixtures. No external source link is retained here.
 # items_game player_loadout_slots still labels index 41 as SPACER4; the shipped
 # inventory slot for gloves is the C++ clothing_hands value 41, which this
 # project already used. Unknown catalog slots stay unmapped.
