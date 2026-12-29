@@ -69,6 +69,14 @@ class SharedLooksConcurrencyTests(unittest.TestCase):
         self.shared_looks.HOME = self._orig["looks_home"]
         self.shared_looks.PROFILE = self._orig["profile"]
         self.shared_looks.RECORDS = self._orig["records"]
+        # Windows can keep the byte-range lock for a short moment after a
+        # killed child is reaped; retry cleanup instead of failing the test.
+        for _ in range(20):
+            try:
+                self.tmp.cleanup()
+                return
+            except PermissionError:
+                time.sleep(0.1)
         self.tmp.cleanup()
 
     def _sidecars(self):
@@ -80,10 +88,11 @@ class SharedLooksConcurrencyTests(unittest.TestCase):
 
     def test_second_window_fails_clearly_while_lock_held(self):
         child = subprocess.Popen(
-            [sys.executable, "-c", _patch_script(self.folder, "config_lock.acquire(0)\nprint('held', flush=True)\nimport time\ntime.sleep(8)\n")],
+            [sys.executable, "-X", "utf8", "-c", _patch_script(self.folder, "config_lock.acquire(0)\nprint('held', flush=True)\nimport time\ntime.sleep(8)\n")],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
         )
         try:
             self.assertEqual(child.stdout.readline().strip(), "held")
@@ -118,10 +127,11 @@ class SharedLooksConcurrencyTests(unittest.TestCase):
         )
         procs = [
             subprocess.Popen(
-                [sys.executable, "-c", script, json.dumps(value), json.dumps(expected)],
+                [sys.executable, "-X", "utf8", "-c", script, json.dumps(value), json.dumps(expected)],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
+                encoding="utf-8",
             )
             for value in (first, second)
         ]
@@ -152,10 +162,11 @@ class SharedLooksConcurrencyTests(unittest.TestCase):
 
     def test_killed_holder_releases_lock(self):
         child = subprocess.Popen(
-            [sys.executable, "-c", _patch_script(self.folder, "config_lock.acquire(0)\nprint('held', flush=True)\nimport time\ntime.sleep(30)\n")],
+            [sys.executable, "-X", "utf8", "-c", _patch_script(self.folder, "config_lock.acquire(0)\nprint('held', flush=True)\nimport time\ntime.sleep(30)\n")],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            encoding="utf-8",
         )
         self.assertEqual(child.stdout.readline().strip(), "held")
         child.kill()
@@ -165,7 +176,9 @@ class SharedLooksConcurrencyTests(unittest.TestCase):
         if child.stderr:
             child.stderr.close()
         self.assertTrue((self.folder / "shared-looks.lock").exists())
-        self.shared_looks.save_locked({"7": [7, 921]}, {}, wait=0)
+        # Use the product default wait: Windows can release a killed process's
+        # byte-range lock a fraction of a second after the process is reaped.
+        self.shared_looks.save_locked({"7": [7, 921]}, {})
         self.assertEqual(json.loads(self.profile.read_text("utf-8")), {"7": [7, 921]})
         self.assertEqual(self._sidecars(), [])
 
