@@ -75,6 +75,7 @@ class ManifestAndEolTests(unittest.TestCase):
             ROOT / "08-player" / "shared-looks.stage",
             ROOT / "08-player" / "preview.log",
             ROOT / "08-player" / "active-session.json",
+            ROOT / "08-player" / "shared-looks.lock",
         ]
         created = []
         try:
