@@ -3,7 +3,8 @@
 **CS:GO 独立版本地换肤 / 第一人称外观预览工具。仅用于本机人机对局。**
 
 仓库：<https://github.com/defuse0605/csgo-local-skin>  
-发布页：<https://github.com/defuse0605/csgo-local-skin/releases>
+发布页：<https://github.com/defuse0605/csgo-local-skin/releases>  
+安装与测试教程：[docs/安装与测试教程.md](docs/安装与测试教程.md)
 
 当前版本：**v1.0.2**（2026-12）  
 平台：Windows 10/11 x64  
@@ -168,6 +169,7 @@ py -3.12 tools/build_release.py --runtime "D:\path\to\runtime" --version 1.0.1
 ├─ 04-local-inventory/       # 本地库存数据与编辑器
 ├─ runtime/                  # 发布包内置 Python 运行时（不提交到 Git）
 ├─ package.json              # 完整性哈希清单（不是 npm 配置；由 tools/write_manifest.py 生成）
+├─ docs/                     # 安装与测试教程
 ├─ README.md / LICENSE / THIRD_PARTY_NOTICES.md
 └─ 使用说明.txt
 ```
