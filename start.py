@@ -16,6 +16,9 @@ def integrity():
 
 def main(action):
     if action!='restore':integrity()
+    if action=='integrity':
+        print('完整性校验通过。')
+        return
     import common as c,preview as p
     if action=='restore':
         p.restore()
@@ -33,17 +36,19 @@ def main(action):
     if (ROOT/'runtime').is_dir() and not all(Path(m.__file__).resolve().is_relative_to(ROOT) for m in (numpy,PIL.Image,tk,c,p,desk,resources)):
         raise RuntimeError('未加载随附的本地组件')
     if not os.access(c.CS,os.W_OK):raise RuntimeError('当前账号没有游戏文件夹的写入权限。')
-    p.preflight()
-    store=desk.DisplaySession()
-    store._usable()
-    root=tk.Tk()
-    root.withdraw()
-    try:
-        desk.install(root,store,desk.app.build(root,store))
-        root.update_idletasks()
-    finally:root.destroy()
-    p.ct_defaults(True,True)
-    p.prepare('all',gloves=any(k=='glove' for k in desk.shared(store)))
+    from session_lock import holding
+    with holding('prepare'):
+        p.preflight()
+        store=desk.DisplaySession()
+        store._usable()
+        root=tk.Tk()
+        root.withdraw()
+        try:
+            desk.install(root,store,desk.app.build(root,store))
+            root.update_idletasks()
+        finally:root.destroy()
+        p.ct_defaults(True,True)
+        p._prepare('all',gloves=any(k=='glove' for k in desk.shared(store)))
     for mode in p.USP_MODES:
         if c.exists(p.server_cfg(mode)):print('已有同名配置，USP-S 开关不可用',p.server_cfg(mode))
     if 'steam.exe' not in c.current():print('启动游戏前请先登录 Steam。')

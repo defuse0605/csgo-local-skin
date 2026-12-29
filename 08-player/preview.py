@@ -4,6 +4,8 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import common as c
 from common import check,sha,read,create,require,exists,regular,HOME,APP,STEAM,INDEX_SHA
+from atomic_io import cleanup_sidecars
+from session_lock import holding
 BASE=c.BASE
 STATE=HOME/'active-session.json'
 INVENTORY=APP/'local/inventory.json'
@@ -87,7 +89,11 @@ def restore_items(meta):
 
 def preflight():
     idle()
+    cleanup_sidecars(HOME, ('active-session', 'shared-looks'))
+    cleanup_sidecars(HOME, ('shared-looks',), suffixes=('.stage',))
     p,bak,tmp,overlay,paths=files()
+    cleanup_sidecars(p.parent, ('desk7-original.backup', 'desk7-index.stage', 'pak01_dir.vpk'))
+    cleanup_sidecars(item_files()[0].parent, ('desk8-items.backup', 'desk8-items.stage', 'items_game.txt'))
     for f in [STATE,*item_files()[1:],bak,tmp,overlay,p.parent/'desk6-original.backup']:
         check(not exists(f),'已有测试或临时文件，请先恢复 '+f.name)
     check(sha(read(p))==INDEX_SHA,'游戏版本不匹配，或有其他预览尚未恢复。请先退出其他版本，确认使用与本程序一致的 CS:GO。')
@@ -96,6 +102,11 @@ def preflight():
     require(p.parent/'scripts/vscripts/mapspawn.nut','825b0b88afefea70009e854e194d051764935fcd1ace04338bfd3428ef37c635')
     regular(STEAM)
 def prepare(mode,gloves=False):
+    from finish import build,variable_texture
+    with holding('prepare'):
+        return _prepare(mode, gloves)
+
+def _prepare(mode,gloves=False):
     from finish import build,variable_texture
     preflight()
     p=files()[0]
@@ -139,7 +150,11 @@ def clean_usp(rec):
     print('临时 CT 出生配置已清理。',flush=True)
 
 def stage(mode,m4=False,usp=False,gloves=False):
-    stamp,old,new,extra=prepare(mode,gloves)
+    with holding('preview'):
+        return _stage(mode, m4, usp, gloves)
+
+def _stage(mode,m4=False,usp=False,gloves=False):
+    stamp,old,new,extra=_prepare(mode,gloves)
     p,bak,tmp,overlay,paths=files()
     st=regular(p)
     record={'schema':8,'base':INDEX_SHA,'preview':sha(new),'app':stamp,'mtime':st.st_mtime_ns,'atime':st.st_atime_ns,
@@ -183,7 +198,7 @@ def stage(mode,m4=False,usp=False,gloves=False):
         if m4 or usp:apply_items(item_blob)
         print('备份及本次预览索引均已核实。',flush=True)
     except BaseException:
-        restore()
+        _restore()
         raise
 def archive_config(folder):
     src=folder/'serverconfig.vdf'
@@ -217,8 +232,15 @@ def clear_soundcache_dirs(overlay):
         d.rmdir()
 
 def restore():
+    with holding('restore'):
+        return _restore()
+
+def _restore():
     idle()
+    cleanup_sidecars(HOME, ('active-session', 'shared-looks'))
     p,bak,tmp,overlay,paths=files()
+    cleanup_sidecars(p.parent, ('desk7-original.backup', 'desk7-index.stage', 'pak01_dir.vpk'))
+    cleanup_sidecars(item_files()[0].parent, ('desk8-items.backup', 'desk8-items.stage', 'items_game.txt'))
     if not exists(STATE):
         require(p,INDEX_SHA)
         check(not exists(bak) and not exists(tmp),'遇到未配对的备份，请保留文件')
@@ -263,6 +285,10 @@ def restore():
     STATE.unlink()
     print('恢复完成，现可关闭预览工具。',flush=True)
 def launch(mode,windowed=False,m4=False,usp=False,gloves=False,*,progress=lambda state:None,cancel=None):
+    with holding('preview'):
+        return _launch(mode, windowed, m4, usp, gloves, progress=progress, cancel=cancel)
+
+def _launch(mode,windowed=False,m4=False,usp=False,gloves=False,*,progress=lambda state:None,cancel=None):
     check('steam.exe' in c.current(),'请先登录 Steam')
     args=[str(STEAM),'-applaunch','4465480','-insecure','-tempcontent','-novid','-nojoy','-nohltv','-ip','127.0.0.1','-port','27065']
     from locations import full_supported
@@ -270,7 +296,7 @@ def launch(mode,windowed=False,m4=False,usp=False,gloves=False,*,progress=lambda
     args+=['-windowed','-w','1280','-h','720'] if windowed else ['-fullscreen','-w','1400','-h','1050']
     args+=['+sv_lan','1']
     check((BASE/'csgo.exe').is_file(),'未找到游戏，请确认 Steam 游戏库位置。')
-    stage(mode,m4,usp,gloves)
+    _stage(mode,m4,usp,gloves)
     try:
         idle()
         if cancel is not None and cancel.is_set():return 'cancelled'
@@ -292,7 +318,7 @@ def launch(mode,windowed=False,m4=False,usp=False,gloves=False,*,progress=lambda
             progress('playing')
             time.sleep(1)
         progress('restoring')
-        restore()
+        _restore()
 def cli(args,*,progress=None,cancel=None):
     if args==['--restore']:return restore()
     gloves='--gloves' in args
@@ -306,7 +332,9 @@ def cli(args,*,progress=None,cancel=None):
     check(len(args) in (1,2,3) and args[0] in ('--preview','--check'),'请选择预览、检查或恢复')
     mode=args[1] if len(args)>1 else 'guns'
     check(mode in c.MODES and (len(args)<3 or args[2]=='--windowed'),'不支持此模式')
-    if args[0]=='--check':prepare(mode,gloves)
+    if args[0]=='--check':
+        with holding('prepare'):
+            return _prepare(mode,gloves)
     elif progress is None and cancel is None:return launch(mode,len(args)==3,m4,usp,gloves)
     else:return launch(mode,len(args)==3,m4,usp,gloves,progress=progress or (lambda state:None),cancel=cancel)
 if __name__=='__main__':
